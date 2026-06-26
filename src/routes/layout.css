@@ -1,3 +1,62 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+html {
+	font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+	@apply bg-white text-gray-900 antialiased;
+	background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+	background-size: 24px 24px;
+	min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: 'Inter', system-ui, sans-serif;
+}
+
+.card {
+	@apply bg-white border border-gray-200 rounded-xl shadow-sm;
+}
+
+.card-flat {
+	@apply bg-gray-50 border border-gray-200 rounded-xl;
+}
+
+.btn-primary {
+	@apply inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg px-6 py-3 bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+	@apply inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg px-6 py-3 bg-gray-100 text-gray-900 hover:bg-gray-200 active:bg-gray-300 border border-gray-200;
+}
+
+.btn-ghost {
+	@apply inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg px-6 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-100;
+}
+
+.input {
+	@apply w-full px-4 py-3 border border-gray-200 rounded-lg text-gray-900 placeholder:text-gray-400
+	       transition-all duration-200
+	       focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent;
+}
+
+.label {
+	@apply block text-sm font-semibold text-gray-700 mb-2 tracking-wide uppercase;
+}
+
+.badge {
+	@apply inline-flex items-center px-3 py-1 text-xs font-semibold rounded-full;
+}
+
+.divider {
+	@apply h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent my-8;
+}
+
+.container-slim {
+	@apply w-full max-w-lg mx-auto;
+}
