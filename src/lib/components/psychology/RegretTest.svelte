@@ -31,33 +31,27 @@
 	</div>
 
 	<div class="flex justify-center gap-1.5 mb-8">
-		{#each decision.options as _, i}
+		{#each decision.options as option, i (option.id)}
 			<div
-				class={"w-8 h-1.5 rounded-full transition-all duration-300 " + (i <= currentOptionIndex ? 'bg-blue-600' : 'bg-gray-200')}
+				class={'w-8 h-1.5 rounded-full transition-all duration-300 ' +
+					(i <= currentOptionIndex ? 'bg-blue-600' : 'bg-gray-200')}
 			></div>
 		{/each}
 	</div>
 
-	{#each decision.options as option, i}
+	{#each decision.options as option, i (option.id)}
 		{#if i === currentOptionIndex}
-			<div
-				in:fly={{ x: 24, duration: 200 }}
-			>
+			<div in:fly={{ x: 24, duration: 200 }}>
 				<p class="text-gray-600 mb-2">If you could never pursue this option, how would you feel?</p>
 				<p class="text-2xl md:text-3xl font-bold text-gray-900 mb-8">{option.text}</p>
 				<div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
-					<button
-						onclick={() => next('Devastated')}
-						class="btn-secondary text-sm px-4 py-3"
-					>Devastated</button>
-					<button
-						onclick={() => next('Fine')}
-						class="btn-secondary text-sm px-4 py-3"
-					>Fine</button>
-					<button
-						onclick={() => next('Relieved')}
-						class="btn-secondary text-sm px-4 py-3"
-					>Relieved</button>
+					<button onclick={() => next('Devastated')} class="btn-secondary text-sm px-4 py-3"
+						>Devastated</button
+					>
+					<button onclick={() => next('Fine')} class="btn-secondary text-sm px-4 py-3">Fine</button>
+					<button onclick={() => next('Relieved')} class="btn-secondary text-sm px-4 py-3"
+						>Relieved</button
+					>
 				</div>
 			</div>
 		{/if}

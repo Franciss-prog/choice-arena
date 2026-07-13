@@ -1,5 +1,6 @@
 import { writable } from 'svelte/store';
 import { browser } from '$app/environment';
+import { loadFromLocalStorage, saveToLocalStorage } from '$lib/utils';
 
 export type Option = {
 	id: string;
@@ -17,20 +18,21 @@ export type Decision = {
 	ranking?: Option[];
 };
 
-const getInitialDecisions = (): Decision[] => {
+function loadInitialDecisions(): Decision[] {
 	if (browser) {
-		const savedDecisions = localStorage.getItem('decisions');
-		if (savedDecisions) {
-			return JSON.parse(savedDecisions);
-		}
+		return loadFromLocalStorage<Decision[]>('decisions') ?? [];
 	}
 	return [];
-};
+}
 
-export const decisions = writable<Decision[]>(getInitialDecisions());
+export const decisions = writable<Decision[]>(loadInitialDecisions());
+
+export function persistToLocalStorage(): void {
+	decisions.subscribe((value) => {
+		saveToLocalStorage('decisions', value);
+	});
+}
 
 if (browser) {
-	decisions.subscribe((value) => {
-		localStorage.setItem('decisions', JSON.stringify(value));
-	});
+	persistToLocalStorage();
 }
