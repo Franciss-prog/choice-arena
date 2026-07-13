@@ -4,8 +4,14 @@
 
 	let { decision, onfinished }: { decision: Decision; onfinished?: () => void } = $props();
 
-	let remainingOptions = $state<Option[]>([...decision.options]);
+	let remainingOptions = $state<Option[]>([]);
 	let eliminated = $state<Option[]>([]);
+
+	$effect(() => {
+		if (remainingOptions.length === 0 && decision.options.length > 0) {
+			remainingOptions = [...decision.options];
+		}
+	});
 
 	function eliminateOption(option: Option) {
 		eliminated = [...eliminated, option];
@@ -34,7 +40,9 @@
 	<div class="text-center mb-8">
 		<div class="flex items-center justify-center gap-3 mb-3">
 			<div class="w-8 h-px bg-gray-300"></div>
-			<span class="text-xs font-semibold tracking-[0.15em] text-gray-400 uppercase">Elimination Mode</span>
+			<span class="text-xs font-semibold tracking-[0.15em] text-gray-400 uppercase"
+				>Elimination Mode</span
+			>
 			<div class="w-8 h-px bg-gray-300"></div>
 		</div>
 		<h2 class="text-2xl font-bold text-gray-900">{decision.title}</h2>

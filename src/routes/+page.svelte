@@ -71,15 +71,25 @@
 
 <div class="min-h-screen">
 	<header class="pt-12 pb-8 text-center relative">
-		<div class="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/[0.02] to-transparent pointer-events-none"></div>
+		<div
+			class="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/[0.02] to-transparent pointer-events-none"
+		></div>
 		<div class="relative">
-			<button type="button" class="text-5xl md:text-6xl font-black tracking-tight cursor-pointer hover:text-gray-600 transition-colors duration-200" onclick={goHome}>
+			<button
+				type="button"
+				class="text-5xl md:text-6xl font-black tracking-tight cursor-pointer hover:text-gray-600 transition-colors duration-200"
+				onclick={goHome}
+			>
 				Choice Arena
 			</button>
-			<p class="text-base text-gray-400 mt-3 font-medium">Make hard decisions, one battle at a time.</p>
+			<p class="text-base text-gray-400 mt-3 font-medium">
+				Make hard decisions, one battle at a time.
+			</p>
 			<div class="inline-flex items-center gap-3 mt-6">
 				<div class="w-8 h-px bg-gray-300"></div>
-				<span class="text-xs font-semibold tracking-[0.2em] text-gray-400 uppercase">Decision Engine</span>
+				<span class="text-xs font-semibold tracking-[0.2em] text-gray-400 uppercase"
+					>Decision Engine</span
+				>
 				<div class="w-8 h-px bg-gray-300"></div>
 			</div>
 		</div>
@@ -90,7 +100,7 @@
 			{#if activeDecision}
 				<div transition:slide>
 					{#if currentView === 'modeSelection'}
-						<ModeSelection decision={activeDecision} onstart={onModeSelect} />
+						<ModeSelection onstart={onModeSelect} />
 					{:else if currentView === 'coinFlip'}
 						<CoinFlipTest decision={activeDecision} onfinished={nextWorkflowStep} />
 					{:else if currentView === 'regretTest'}
@@ -104,9 +114,7 @@
 					{:else if currentView === 'results'}
 						<ResultsScreen decision={activeDecision} />
 						<div class="mt-8 text-center">
-							<button onclick={goHome} class="btn-secondary">
-								Back to Decisions
-							</button>
+							<button onclick={goHome} class="btn-secondary"> Back to Decisions </button>
 						</div>
 					{/if}
 				</div>
@@ -119,15 +127,23 @@
 					<div class="container-slim mx-auto">
 						<div class="flex items-center gap-3 mb-6">
 							<div class="w-6 h-px bg-gray-300"></div>
-							<h2 class="text-sm font-semibold tracking-[0.15em] text-gray-400 uppercase">Decision History</h2>
+							<h2 class="text-sm font-semibold tracking-[0.15em] text-gray-400 uppercase">
+								Decision History
+							</h2>
 						</div>
 
 						{#if $decisions.length > 0}
 							<div class="space-y-3">
 								{#each $decisions as d (d.id)}
 									{#if d.winner}
-										<div class="card hover:shadow-md transition-shadow duration-200 overflow-hidden">
-											<button type="button" class="w-full text-left p-5 cursor-pointer" onclick={() => viewResults(d)}>
+										<div
+											class="card hover:shadow-md transition-shadow duration-200 overflow-hidden"
+										>
+											<button
+												type="button"
+												class="w-full text-left p-5 cursor-pointer"
+												onclick={() => viewResults(d)}
+											>
 												<div class="flex items-center justify-between">
 													<div class="flex-1 min-w-0 mr-4">
 														<p class="font-bold text-gray-900 truncate">{d.title}</p>
@@ -154,5 +170,7 @@
 		</div>
 	</main>
 
-	<footer class="fixed bottom-0 inset-x-0 h-16 bg-gradient-to-t from-white via-white to-transparent pointer-events-none"></footer>
+	<footer
+		class="fixed bottom-0 inset-x-0 h-16 bg-gradient-to-t from-white via-white to-transparent pointer-events-none"
+	></footer>
 </div>

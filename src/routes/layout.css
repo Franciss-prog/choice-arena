@@ -1,8 +1,7 @@
 @import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 html {
 	font-family: 'Inter', system-ui, sans-serif;
@@ -15,48 +14,51 @@ body {
 	min-height: 100vh;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
 	font-family: 'Inter', system-ui, sans-serif;
 }
 
 .card {
-	@apply bg-white border border-gray-200 rounded-xl shadow-sm;
+	@apply rounded-xl border border-gray-200 bg-white shadow-sm;
 }
 
 .card-flat {
-	@apply bg-gray-50 border border-gray-200 rounded-xl;
+	@apply rounded-xl border border-gray-200 bg-gray-50;
 }
 
 .btn-primary {
-	@apply inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg px-6 py-3 bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed;
+	@apply inline-flex items-center justify-center rounded-lg bg-blue-600 px-6 py-3 font-medium text-white transition-all duration-200 hover:bg-blue-700 active:bg-blue-800 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500;
 }
 
 .btn-secondary {
-	@apply inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg px-6 py-3 bg-gray-100 text-gray-900 hover:bg-gray-200 active:bg-gray-300 border border-gray-200;
+	@apply inline-flex items-center justify-center rounded-lg border border-gray-200 bg-gray-100 px-6 py-3 font-medium text-gray-900 transition-all duration-200 hover:bg-gray-200 active:bg-gray-300;
 }
 
 .btn-ghost {
-	@apply inline-flex items-center justify-center font-medium transition-all duration-200 rounded-lg px-6 py-3 text-gray-600 hover:text-gray-900 hover:bg-gray-100;
+	@apply inline-flex items-center justify-center rounded-lg px-6 py-3 font-medium text-gray-600 transition-all duration-200 hover:bg-gray-100 hover:text-gray-900;
 }
 
 .input {
-	@apply w-full px-4 py-3 border border-gray-200 rounded-lg text-gray-900 placeholder:text-gray-400
-	       transition-all duration-200
-	       focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent;
+	@apply w-full rounded-lg border border-gray-200 px-4 py-3 text-gray-900 transition-all duration-200 placeholder:text-gray-400 focus:border-transparent focus:ring-2 focus:ring-black focus:outline-none;
 }
 
 .label {
-	@apply block text-sm font-semibold text-gray-700 mb-2 tracking-wide uppercase;
+	@apply mb-2 block text-sm font-semibold tracking-wide text-gray-700 uppercase;
 }
 
 .badge {
-	@apply inline-flex items-center px-3 py-1 text-xs font-semibold rounded-full;
+	@apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
 }
 
 .divider {
-	@apply h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent my-8;
+	@apply my-8 h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent;
 }
 
 .container-slim {
-	@apply w-full max-w-lg mx-auto;
+	@apply mx-auto w-full max-w-lg;
 }
